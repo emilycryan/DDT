@@ -221,10 +221,10 @@ export const QUESTIONS = {
     num: 'Q07',
     type: 'radio',
     section: 'Readiness',
-    text: ({ isCaregiver, rName, p }) =>
+    text: ({ isCaregiver, rName, p, pName }) =>
       isCaregiver
         ? {
-            question: `${p.charAt(0).toUpperCase() + p.slice(1)} can take this at their own pace. How does ${p} feel about starting a health program?`,
+            question: `${p.charAt(0).toUpperCase() + p.slice(1)} can take this at their own pace. ${pName ? `How does ${pName} feel` : 'How do they feel'} about starting a health program?`,
           }
         : {
             question: `${rName ? `${rName}, you` : 'You'} can take this at your own pace. How do you feel about starting a health program?`,
@@ -310,12 +310,12 @@ export const QUESTIONS = {
     num: 'Q09',
     type: 'radio',
     section: 'Readiness',
-    text: ({ isCaregiver, p }) =>
+    text: ({ isCaregiver, p, pName }) =>
       isCaregiver
         ? {
             intro: `Let’s talk about what feels important to ${p} at this time.`,
             question:
-              `Based on what they’ve shared with you, how important is it to ${p} to make changes to support their health right now?`,
+              `Based on what they’ve shared with you, how important is it to ${pName || 'them'} to make changes to support their health right now?`,
           }
         : {
             intro: 'Let’s talk about what feels important to you at this time.',
