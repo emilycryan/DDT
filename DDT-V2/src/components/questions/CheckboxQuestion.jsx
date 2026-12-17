@@ -42,8 +42,13 @@ export default function CheckboxQuestion({ question, options, initial, initialOt
   return (
     <form className="usa-form maxw-tablet" onSubmit={submit}>
       <fieldset className="usa-fieldset">
-        {options.map((option) => (
+        {options.map((option, index) => (
           <div key={option.value}>
+            {option.group && option.group !== options[index - 1]?.group && (
+              <h2 className="font-heading-sm text-ink margin-top-3 margin-bottom-1">
+                {option.group}
+              </h2>
+            )}
             <div className="usa-checkbox">
               <input
                 className="usa-checkbox__input usa-checkbox__input--tile"
