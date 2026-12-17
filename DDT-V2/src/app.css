@@ -1,12 +1,14 @@
 /* Minimal app-level overrides. All design tokens come from USWDS. */
 
 html,
-body,
-#root {
+body {
   height: 100%;
 }
 
+/* min-height (not height) so the root grows with tall pages and the
+   footer stays at the true bottom with no space after it */
 #root {
+  min-height: 100%;
   display: flex;
   flex-direction: column;
 }
@@ -70,6 +72,10 @@ main > section {
 
 @media (min-width: 40em) {
   .results-list {
+    /* relative so absolutely positioned descendants (USWDS .usa-sr-only
+       labels) are contained by the scroll pane instead of stretching
+       the page below the footer */
+    position: relative;
     height: 36rem;
     overflow-y: auto;
     padding-right: 0.5rem;
