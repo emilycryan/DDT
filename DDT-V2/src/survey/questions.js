@@ -510,20 +510,34 @@ export const QUESTIONS = {
       isCaregiver
         ? {
             question: 'To help locate programs available to them, please enter their ZIP code.',
-            hint: 'We use the ZIP code only to show in-person programs nearby. It isn’t stored with any name.',
+            hint: 'We use their ZIP code only to show in-person programs near them. It isn’t stored with their name.',
           }
         : {
             question: 'To help locate programs closer to you, please enter your ZIP code.',
             hint: 'We use your ZIP code only to show in-person programs near you. It isn’t stored with your name.',
           },
-    optOutLabel: 'I’d prefer not to share my ZIP code',
-    optOutQuestion: 'How would you like us to find programs for you?',
-    optOutOptions: [
-      { value: 'state', label: 'Show programs in my state' },
-      { value: 'current_location', label: 'Use my current location (one time only)' },
-      { value: 'online_only', label: 'Show only online or virtual programs (no location needed)' },
-      { value: 'show_all', label: 'Show all programs. I’ll search on my own.' },
-    ],
+    optOut: ({ isCaregiver, p }) =>
+      isCaregiver
+        ? {
+            label: 'I’d prefer not to share their ZIP code',
+            question: `How would you like us to find programs for ${p}?`,
+            options: [
+              { value: 'state', label: 'Show programs in their state' },
+              { value: 'current_location', label: 'Use my current location (one time only)' },
+              { value: 'online_only', label: 'Show only online or virtual programs (no location needed)' },
+              { value: 'show_all', label: 'Show all programs. I’ll search on my own.' },
+            ],
+          }
+        : {
+            label: 'I’d prefer not to share my ZIP code',
+            question: 'How would you like us to find programs for you?',
+            options: [
+              { value: 'state', label: 'Show programs in my state' },
+              { value: 'current_location', label: 'Use my current location (one time only)' },
+              { value: 'online_only', label: 'Show only online or virtual programs (no location needed)' },
+              { value: 'show_all', label: 'Show all programs. I’ll search on my own.' },
+            ],
+          },
     next: () => 'language',
   },
 

@@ -61,7 +61,14 @@ export default function Survey() {
       body = <AgeQuestion question={question} initial={initial} onAnswer={onAnswer} />
       break
     case 'zip':
-      body = <ZipQuestion question={question} initial={initial} onAnswer={onAnswer} />
+      body = (
+        <ZipQuestion
+          question={question}
+          optOut={question.optOut(ctx)}
+          initial={initial}
+          onAnswer={onAnswer}
+        />
+      )
       break
     case 'language':
       body = <LanguageQuestion question={question} initial={initial} onAnswer={onAnswer} />

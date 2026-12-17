@@ -17,7 +17,7 @@ const STATES = [
  * state dropdown / current location / online only / show all.
  * Answer shape: { zip } or { preference, state? }.
  */
-export default function ZipQuestion({ question, initial, onAnswer }) {
+export default function ZipQuestion({ question, optOut, initial, onAnswer }) {
   // initial: { zip } or { preference, state? }
   const [zip, setZip] = useState(initial?.zip ?? '')
   const [optedOut, setOptedOut] = useState(Boolean(initial?.preference))
@@ -63,7 +63,7 @@ export default function ZipQuestion({ question, initial, onAnswer }) {
           className="usa-button usa-button--unstyled margin-top-2 display-block"
           onClick={() => setOptedOut(true)}
         >
-          {question.optOutLabel}
+          {optOut.label}
         </button>
       </form>
     )
@@ -73,9 +73,9 @@ export default function ZipQuestion({ question, initial, onAnswer }) {
     <form className="usa-form maxw-tablet" onSubmit={submitPreference}>
       <fieldset className="usa-fieldset">
         <legend className="usa-legend text-bold">
-          {question.optOutQuestion}
+          {optOut.question}
         </legend>
-        {question.optOutOptions.map((option) => (
+        {optOut.options.map((option) => (
           <div key={option.value}>
             <div className="usa-radio">
               <input
