@@ -1,14 +1,15 @@
 import { useSurvey } from '../context/SurveyContext.jsx'
+import heroPeople from '../assets/hero-people.webp'
 
 export default function Landing() {
   const { startSurvey } = useSurvey()
 
   return (
     <main id="main-content">
-      <section className="usa-section bg-primary-lightest">
+      <section className="usa-section landing-hero">
         <div className="grid-container">
           <div className="grid-row">
-            <div className="tablet:grid-col-10 desktop:grid-col-8">
+            <div className="tablet:grid-col-8 desktop:grid-col-7">
               <h1 className="font-heading-2xl text-primary-darker margin-top-0">
                 Welcome! We’re glad you’re here.
               </h1>
@@ -31,6 +32,7 @@ export default function Landing() {
             </div>
           </div>
         </div>
+        <img className="landing-hero__img" src={heroPeople} alt="" />
       </section>
     </main>
   )

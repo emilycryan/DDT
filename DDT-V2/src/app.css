@@ -13,4 +13,41 @@ body,
 
 main {
   flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
 }
+
+main > section {
+  flex: 1 0 auto;
+}
+
+/* Landing hero: people collage anchored to the bottom-right corner,
+   flush with the right edge and the bottom of the section. */
+.landing-hero {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.landing-hero__img {
+  display: block;
+  width: min(80%, 26rem);
+  margin-left: auto;
+  margin-top: 1rem;
+}
+
+@media (min-width: 64em) {
+  .landing-hero {
+    min-height: 34rem;
+  }
+
+  .landing-hero__img {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 42%;
+    max-width: 44rem;
+    margin: 0;
+  }
+}
+
