@@ -14,6 +14,9 @@ export const PROGRAMS = [
     conditions: ['prediabetes'],
     address: '240 SW Fowler Ave, Topeka, KS 66606',
     modes: 'In-person · Online (on demand) · Distance learning',
+    languages: 'English, Spanish',
+    support: 'Companion welcome',
+    coverage: 'Medicare · Medicaid · Private insurance',
   },
   {
     id: 'dsmes',
@@ -22,6 +25,9 @@ export const PROGRAMS = [
     conditions: ['diabetes'],
     address: '8733 Highland Ave, Casper, WY 82609',
     modes: 'Distance learning (live)',
+    languages: 'English',
+    support: 'Individual only',
+    coverage: 'Medicare · Private insurance',
   },
   {
     id: 'cardiac_rehab',
@@ -30,6 +36,9 @@ export const PROGRAMS = [
     conditions: ['heart_disease'],
     address: '410 Harbor View Dr, Norfolk, VA 23510',
     modes: 'In-person',
+    languages: 'English, Spanish',
+    support: 'Companion welcome',
+    coverage: 'Medicare · Medicaid',
   },
   {
     id: 'hha_bpsm',
@@ -38,6 +47,9 @@ export const PROGRAMS = [
     conditions: ['high_bp', 'heart_disease'],
     address: '55 Community Way, Decatur, GA 30030',
     modes: 'In-person · Virtual (scheduled)',
+    languages: 'English, Spanish, Vietnamese',
+    support: 'Companion welcome',
+    coverage: 'Free',
   },
   {
     id: 'fhwp',
@@ -46,6 +58,9 @@ export const PROGRAMS = [
     conditions: [],
     address: '1200 Family Cir, Columbus, OH 43215',
     modes: 'In-person · Group sessions',
+    languages: 'English, Spanish',
+    support: 'Family program — companion required for minors',
+    coverage: 'Medicaid · Free',
   },
   {
     id: 'set',
@@ -54,6 +69,9 @@ export const PROGRAMS = [
     conditions: ['heart_disease', 'pain'],
     address: '77 Motion Blvd, Mesa, AZ 85201',
     modes: 'In-person (supervised)',
+    languages: 'English',
+    support: 'Individual only',
+    coverage: 'Medicare · Private insurance',
   },
   {
     id: 'arthritis',
@@ -62,6 +80,9 @@ export const PROGRAMS = [
     conditions: ['arthritis', 'pain'],
     address: '310 Walk Ease Ln, Raleigh, NC 27601',
     modes: 'In-person · Online (on demand)',
+    languages: 'English, Spanish',
+    support: 'Companion welcome',
+    coverage: 'Free · Self-pay',
   },
 ]
 

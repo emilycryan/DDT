@@ -5,6 +5,10 @@ import {
   LANGUAGE_FILTER_OPTIONS,
   COVERAGE_FILTER_OPTIONS,
 } from '../survey/results.js'
+import formatIcon from '@uswds/uswds/img/usa-icons/location_city.svg'
+import languageIcon from '@uswds/uswds/img/usa-icons/language.svg'
+import supportIcon from '@uswds/uswds/img/usa-icons/groups.svg'
+import coverageIcon from '@uswds/uswds/img/usa-icons/medical_services.svg'
 
 export default function Results() {
   const { answers, restart, resultsOrigin, backToSurvey } = useSurvey()
@@ -141,9 +145,27 @@ export default function Results() {
                     <p className="font-body-3xs text-base margin-y-05">
                       {program.address}
                     </p>
-                    <p className="font-body-3xs text-base margin-y-05">
-                      {program.modes}
-                    </p>
+                    {[
+                      { icon: formatIcon, sr: 'Format', label: program.modes },
+                      { icon: languageIcon, sr: 'Languages offered', label: program.languages },
+                      { icon: supportIcon, sr: 'Support', label: program.support },
+                      { icon: coverageIcon, sr: 'Coverage', label: program.coverage },
+                    ].map((attribute) => (
+                      <p
+                        key={attribute.sr}
+                        className="font-body-3xs text-base margin-y-05 display-flex flex-align-center"
+                      >
+                        <img
+                          src={attribute.icon}
+                          alt=""
+                          width="14"
+                          height="14"
+                          className="margin-right-05"
+                        />
+                        <span className="usa-sr-only">{attribute.sr}: </span>
+                        {attribute.label}
+                      </p>
+                    ))}
                     <p className="font-body-2xs margin-y-0">
                       <button
                         type="button"
