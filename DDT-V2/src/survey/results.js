@@ -104,7 +104,7 @@ export function getResults(answers) {
       browsing: true,
       heading: 'Browse all programs',
       message:
-        'No problem — here’s the full list of health and wellness programs. Explore anything that looks interesting, and come back anytime.',
+        'No problem — here’s the full list of health programs. Explore anything that looks interesting, and come back anytime.',
       programs: PROGRAMS,
       filters: [],
     }

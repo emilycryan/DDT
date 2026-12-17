@@ -73,7 +73,7 @@ export const QUESTIONS = {
     text: ({ rName }) => ({
       question: rName
         ? `Welcome ${rName}, are you looking for a health program for yourself or someone you care for, like a child or another adult?`
-        : 'Welcome! Are you looking for a health and wellness program for yourself or someone you care for, like a child or another adult?',
+        : 'Welcome! Are you looking for a health program for yourself or someone you care for, like a child or another adult?',
     }),
     options: () => [
       { value: 'self', label: 'Myself' },
@@ -114,11 +114,11 @@ export const QUESTIONS = {
       const prefix = rName ? `${rName}, some` : 'Some'
       return isCaregiver
         ? {
-            intro: `${prefix} health and wellness programs are designed for specific age groups.`,
+            intro: `${prefix} health programs are designed for specific age groups.`,
             question: `Can you tell me the age of ${p} so I can find programs suitable for them?`,
           }
         : {
-            intro: `${prefix} health and wellness programs are designed for specific age groups.`,
+            intro: `${prefix} health programs are designed for specific age groups.`,
             question: 'Can you tell me your age so I can find programs suitable for you?',
           }
     },
@@ -224,10 +224,10 @@ export const QUESTIONS = {
     text: ({ isCaregiver, rName, p }) =>
       isCaregiver
         ? {
-            question: `${p.charAt(0).toUpperCase() + p.slice(1)} can take this at their own pace. How do you feel about them starting a health and wellness program?`,
+            question: `${p.charAt(0).toUpperCase() + p.slice(1)} can take this at their own pace. How do you feel about them starting a health program?`,
           }
         : {
-            question: `${rName ? `${rName}, you` : 'You'} can take this at your own pace. How do you feel about starting a health and wellness program?`,
+            question: `${rName ? `${rName}, you` : 'You'} can take this at your own pace. How do you feel about starting a health program?`,
           },
     options: ({ isCaregiver }) =>
       isCaregiver
@@ -345,7 +345,7 @@ export const QUESTIONS = {
           }
         : {
             question:
-              'Thinking about your daily life and the support you have, how confident do you feel about taking part in a health and wellness program right now?',
+              'Thinking about your daily life and the support you have, how confident do you feel about taking part in a health program right now?',
           },
     options: () => [
       { value: 'completely', label: 'Completely confident' },
@@ -365,11 +365,11 @@ export const QUESTIONS = {
     text: ({ isCaregiver, p }) =>
       isCaregiver
         ? {
-            question: `Has ${p} ever taken part in a health and wellness program, such as classes, coaching, or group support to help them manage their health?`,
+            question: `Has ${p} ever taken part in a health program, such as classes, coaching, or group support to help them manage their health?`,
           }
         : {
             question:
-              'Have you ever taken part in a health and wellness program, such as classes, coaching, or group support to help you manage your health?',
+              'Have you ever taken part in a health program, such as classes, coaching, or group support to help you manage your health?',
           },
     options: ({ isCaregiver }) =>
       isCaregiver
@@ -399,12 +399,12 @@ export const QUESTIONS = {
     text: ({ isCaregiver, p }) =>
       isCaregiver
         ? {
-            question: `Thinking about ${p}’s daily life, what, if anything, might make it difficult for them to take part in a health and wellness program?`,
+            question: `Thinking about ${p}’s daily life, what, if anything, might make it difficult for them to take part in a health program?`,
             hint: 'Select all that apply.',
           }
         : {
             question:
-              'Thinking about your daily life, what, if anything, might make it difficult for you to take part in a health and wellness program?',
+              'Thinking about your daily life, what, if anything, might make it difficult for you to take part in a health program?',
             hint: 'Select all that apply.',
           },
     options: () => [
