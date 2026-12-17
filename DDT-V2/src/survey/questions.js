@@ -547,11 +547,11 @@ export const QUESTIONS = {
     num: 'Q15',
     type: 'language',
     section: 'Logistics',
-    text: ({ isCaregiver }) =>
+    text: ({ isCaregiver, p }) =>
       isCaregiver
         ? {
             intro: 'Some programs may be offered in languages other than English.',
-            question: 'What language(s) would they prefer to participate in?',
+            question: `What language(s) would ${p} prefer to participate in?`,
             hint: 'List up to 3, starting with your top choice.',
           }
         : {
