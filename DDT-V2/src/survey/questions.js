@@ -482,11 +482,15 @@ export const QUESTIONS = {
             question: 'What type of program sessions would you prefer?',
             hint: 'Select all that apply.',
           },
-    options: () => [
+    options: ({ isCaregiver }) => [
       { value: 'group', label: 'Group sessions with other participants.' },
       { value: 'one_on_one', label: 'One-on-one sessions with a coach or health professional.' },
       { value: 'solo', label: 'Activities I can complete on my own, without attending sessions.' },
-      { value: 'not_sure', label: 'I’m not sure yet.', exclusive: true },
+      {
+        value: 'not_sure',
+        label: isCaregiver ? 'They are not sure yet.' : 'I’m not sure yet.',
+        exclusive: true,
+      },
     ],
     next: () => 'location',
   },
