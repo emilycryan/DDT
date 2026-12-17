@@ -407,7 +407,11 @@ export const QUESTIONS = {
               'Thinking about your daily life, what, if anything, might make it difficult for you to take part in a health program?',
             hint: 'Select all that apply.',
           },
-    options: () => [
+    options: ({ isCaregiver }) => {
+      const feelGroup = isCaregiver
+        ? 'How they feel about the program'
+        : 'How I feel about the program'
+      return [
       { value: 'fees', label: 'Paying the program fee', group: 'Costs, transportation, and technology' },
       { value: 'expenses', label: 'Paying for other expenses, like travel or supplies', group: 'Costs, transportation, and technology' },
       { value: 'transportation', label: 'Arranging transportation', group: 'Costs, transportation, and technology' },
@@ -415,19 +419,20 @@ export const QUESTIONS = {
       { value: 'time', label: 'Finding time for the program', group: 'Time and responsibilities' },
       { value: 'caregiving', label: 'Caring for children or others', group: 'Time and responsibilities' },
       { value: 'work', label: 'Managing work responsibilities', group: 'Time and responsibilities' },
-      { value: 'life', label: 'Having a lot going on in my life right now', group: 'Time and responsibilities' },
+      { value: 'life', label: isCaregiver ? 'Having a lot going on in their life right now' : 'Having a lot going on in my life right now', group: 'Time and responsibilities' },
       { value: 'symptoms', label: 'Managing health symptoms', group: 'Health and well-being' },
       { value: 'energy', label: 'Having limited energy', group: 'Health and well-being' },
       { value: 'stress', label: 'Feeling stressed', group: 'Health and well-being' },
-      { value: 'expectations', label: 'I\u2019m not sure what to expect.', group: 'How I feel about the program' },
-      { value: 'usefulness', label: 'I\u2019m not sure the program would help me.', group: 'How I feel about the program' },
-      { value: 'independent', label: 'I\u2019d rather work on my health goals on my own.', group: 'How I feel about the program' },
-      { value: 'groups', label: 'I don\u2019t enjoy group activities.', group: 'How I feel about the program' },
-      { value: 'lack_support', label: 'I have little support from people around me.', group: 'How I feel about the program' },
-      { value: 'nothing', label: 'Nothing right now', group: 'How I feel about the program', exclusive: true },
-      { value: 'not_sure', label: 'Not sure', group: 'How I feel about the program', exclusive: true },
-      { value: 'prefer_not', label: 'Prefer not to answer', group: 'How I feel about the program', exclusive: true },
-    ],
+      { value: 'expectations', label: isCaregiver ? 'They\u2019re not sure what to expect.' : 'I\u2019m not sure what to expect.', group: feelGroup },
+      { value: 'usefulness', label: isCaregiver ? 'They\u2019re not sure the program would help them.' : 'I\u2019m not sure the program would help me.', group: feelGroup },
+      { value: 'independent', label: isCaregiver ? 'They\u2019d rather work on their health goals on their own.' : 'I\u2019d rather work on my health goals on my own.', group: feelGroup },
+      { value: 'groups', label: isCaregiver ? 'They don\u2019t enjoy group activities.' : 'I don\u2019t enjoy group activities.', group: feelGroup },
+      { value: 'lack_support', label: isCaregiver ? 'They have little support from people around them.' : 'I have little support from people around me.', group: feelGroup },
+      { value: 'nothing', label: 'Nothing right now', group: feelGroup, exclusive: true },
+      { value: 'not_sure', label: 'Not sure', group: feelGroup, exclusive: true },
+      { value: 'prefer_not', label: 'Prefer not to answer', group: feelGroup, exclusive: true },
+      ]
+    },
     next: () => 'format',
   },
 
