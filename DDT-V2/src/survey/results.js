@@ -170,7 +170,7 @@ export function getResults(answers) {
      programs below. Ready-now users skip Q08-Q12, so motivation and
      barrier sentences drop out gracefully. --- */
   const greeting = browsing
-    ? 'Welcome!'
+    ? 'Program Locator'
     : rName
       ? `Thanks, ${rName}!`
       : 'Thank you!'
