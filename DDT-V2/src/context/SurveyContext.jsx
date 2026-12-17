@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { FIRST_QUESTION_ID, END, resolveNext } from '../survey/questions.js'
 
 /**
@@ -16,15 +16,55 @@ import { FIRST_QUESTION_ID, END, resolveNext } from '../survey/questions.js'
  */
 const SurveyContext = createContext(null)
 
+const LOCATOR_HASH = '#/locator'
+
+function startsOnLocator() {
+  return typeof window !== 'undefined' && window.location.hash === LOCATOR_HASH
+}
+
 export function SurveyProvider({ children }) {
-  // phase: 'landing' | 'survey' | 'results'
-  const [phase, setPhase] = useState('landing')
+  // The final screen has its own URL (#/locator); loading it directly
+  // opens the locator with no survey answers.
+  const [phase, setPhase] = useState(startsOnLocator() ? 'results' : 'landing')
   const [currentQuestionId, setCurrentQuestionId] = useState(FIRST_QUESTION_ID)
-  const [answers, setAnswers] = useState({})
+  const [answers, setAnswers] = useState(
+    startsOnLocator() ? { role: 'browse' } : {},
+  )
   // history of visited question ids, so Back works across branches
   const [history, setHistory] = useState([])
-  // how the results screen was reached: 'survey' | 'skip' | null
-  const [resultsOrigin, setResultsOrigin] = useState(null)
+  // how the results screen was reached: 'survey' | 'browse' | 'skip' | null
+  const [resultsOrigin, setResultsOrigin] = useState(
+    startsOnLocator() ? 'skip' : null,
+  )
+
+  // keep the URL in sync with the phase
+  useEffect(() => {
+    const onLocator = window.location.hash === LOCATOR_HASH
+    if (phase === 'results' && !onLocator) {
+      window.history.pushState(null, '', LOCATOR_HASH)
+    } else if (phase !== 'results' && onLocator) {
+      window.history.pushState(
+        null,
+        '',
+        window.location.pathname + window.location.search,
+      )
+    }
+  }, [phase])
+
+  // browser back/forward between the survey and the locator URL
+  useEffect(() => {
+    const onPop = () => {
+      if (window.location.hash === LOCATOR_HASH) {
+        setAnswers((prev) => (prev.role ? prev : { role: 'browse' }))
+        setResultsOrigin((prev) => prev ?? 'skip')
+        setPhase('results')
+      } else {
+        setPhase((prev) => (prev === 'results' ? 'landing' : prev))
+      }
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
 
   const startSurvey = useCallback(() => {
     setAnswers({})

@@ -1,5 +1,10 @@
 import { useSurvey } from '../context/SurveyContext.jsx'
-import { getResults } from '../survey/results.js'
+import {
+  getResults,
+  FEATURED_RESOURCES,
+  LANGUAGE_FILTER_OPTIONS,
+  COVERAGE_FILTER_OPTIONS,
+} from '../survey/results.js'
 
 export default function Results() {
   const { answers, restart, resultsOrigin, backToSurvey } = useSurvey()
@@ -7,81 +12,168 @@ export default function Results() {
 
   return (
     <main id="main-content">
-      <section className="usa-section bg-primary-lightest">
+      {/* Greeting + "not sure where to start" card */}
+      <section className="usa-section padding-bottom-2">
         <div className="grid-container">
-          <div className="grid-row">
-            <div className="tablet:grid-col-10 desktop:grid-col-8">
+          <div className="grid-row grid-gap-4">
+            <div className="tablet:grid-col-7">
               <h1 className="font-heading-2xl text-primary-darker margin-top-0">
-                {results.heading}
+                {results.greeting}
               </h1>
-              <p className="usa-intro">{results.message}</p>
+              <p className="font-body-lg line-height-body-5">
+                {results.messagePre}
+                {results.focus && <strong>{results.focus}</strong>}
+                {results.messagePost}
+              </p>
+            </div>
+            <div className="tablet:grid-col-5 margin-top-2 tablet:margin-top-0">
+              <div className="bg-primary-darker padding-3 radius-md height-full">
+                <h2 className="font-heading-md text-white margin-top-0 margin-bottom-1">
+                  Not sure where to start?
+                </h2>
+                <p className="text-base-lighter margin-y-0">
+                  Explore the featured resources below to build your own path
+                  to prevention.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="usa-section padding-top-4">
+      {/* Featured resources (placeholder content) */}
+      <section className="padding-bottom-4">
         <div className="grid-container">
-          {results.filters.length > 0 && (
-            <div className="margin-bottom-4">
-              <h2 className="font-heading-md text-base-darker margin-bottom-1">
-                Showing programs that match
-              </h2>
-              <ul className="usa-list usa-list--unstyled display-flex flex-wrap">
-                {results.filters.map((filter) => (
-                  <li
-                    key={filter.label}
-                    className="usa-tag usa-tag--big bg-primary-lighter text-ink margin-right-1 margin-bottom-1 text-no-uppercase"
-                  >
-                    <strong>{filter.label}:</strong>&nbsp;{filter.value}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <h2 className="font-heading-lg text-primary-darker">
-            {results.browsing
-              ? 'All programs'
-              : results.pName
-                ? `Recommended programs for ${results.pName}`
-                : 'Recommended programs'}
-          </h2>
-
-          <ul className="usa-card-group margin-top-2">
-            {results.programs.map((program) => (
-              <li
-                key={program.id}
-                className="usa-card tablet:grid-col-6 desktop:grid-col-4"
+          <p className="font-mono-3xs text-base text-uppercase margin-bottom-1">
+            Featured resources
+          </p>
+          <div className="grid-row grid-gap-2">
+            {FEATURED_RESOURCES.map((resource) => (
+              <div
+                key={resource.title}
+                className="grid-col-6 tablet:grid-col margin-bottom-2"
               >
-                <div className="usa-card__container">
-                  <div className="usa-card__header">
-                    <h3 className="usa-card__heading font-heading-sm">
-                      {program.name}
-                    </h3>
-                  </div>
-                  <div className="usa-card__body">
-                    <p className="font-body-2xs text-base margin-top-0">
-                      {program.division}
-                    </p>
-                    <p>{program.description}</p>
-                  </div>
-                  <div className="usa-card__footer">
-                    <button type="button" className="usa-button usa-button--outline">
-                      Learn more
-                    </button>
-                  </div>
+                <div className="border-1px border-base-lighter padding-2 height-full">
+                  <span className="usa-tag bg-primary-lighter text-primary-darker">
+                    {resource.tag}
+                  </span>
+                  <h3 className="font-heading-xs margin-top-1 margin-bottom-05">
+                    {resource.title}
+                  </h3>
+                  <p className="font-body-3xs text-base margin-y-0">
+                    {resource.description}
+                  </p>
                 </div>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Find a Program Near You */}
+      <section className="padding-bottom-4">
+        <div className="grid-container">
+          <div className="border-1px border-base-lighter padding-3">
+            <h2 className="font-heading-lg text-primary-darker margin-top-0 margin-bottom-05">
+              Find a Program Near You
+            </h2>
+            <p className="text-base margin-top-0">{results.matchedLine}</p>
+
+            <div className="grid-row grid-gap-2">
+              <div className="tablet:grid-col-4">
+                <label className="usa-label margin-top-0" htmlFor="filter-location">
+                  State / ZIP
+                </label>
+                <input
+                  className="usa-input"
+                  id="filter-location"
+                  type="text"
+                  defaultValue={results.prefill.location}
+                />
+              </div>
+              <div className="tablet:grid-col-4">
+                <label className="usa-label margin-top-0" htmlFor="filter-language">
+                  Language
+                </label>
+                <select
+                  className="usa-select"
+                  id="filter-language"
+                  defaultValue={results.prefill.language}
+                >
+                  {LANGUAGE_FILTER_OPTIONS.map((lang) => (
+                    <option key={lang} value={lang}>
+                      {lang}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="tablet:grid-col-4">
+                <label className="usa-label margin-top-0" htmlFor="filter-coverage">
+                  Coverage
+                </label>
+                <select
+                  className="usa-select"
+                  id="filter-coverage"
+                  defaultValue={results.prefill.coverage}
+                >
+                  {COVERAGE_FILTER_OPTIONS.map((coverage) => (
+                    <option key={coverage} value={coverage}>
+                      {coverage}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="grid-row grid-gap-2 margin-top-3">
+              <div className="tablet:grid-col-6">
+                {results.programs.map((program) => (
+                  <div
+                    key={program.id}
+                    className="border-1px border-base-lighter padding-2 margin-bottom-2"
+                  >
+                    <h3 className="font-heading-xs margin-y-0">{program.name}</h3>
+                    <p className="font-body-3xs text-base margin-y-05">
+                      {program.address}
+                    </p>
+                    <p className="font-body-3xs text-base margin-y-05">
+                      {program.modes}
+                    </p>
+                    <p className="font-body-2xs margin-y-0">
+                      <button
+                        type="button"
+                        className="usa-button usa-button--unstyled font-body-2xs"
+                      >
+                        View details
+                      </button>
+                      <span className="text-base margin-x-1">·</span>
+                      <button
+                        type="button"
+                        className="usa-button usa-button--unstyled font-body-2xs"
+                      >
+                        Directions
+                      </button>
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <div className="tablet:grid-col-6">
+                <div
+                  className="bg-base-lightest border-1px border-base-lighter display-flex flex-align-center flex-justify-center height-full"
+                  style={{ minHeight: '20rem' }}
+                >
+                  <p className="text-base">Program map (placeholder)</p>
+                </div>
+              </div>
+            </div>
+          </div>
 
           <div className="usa-alert usa-alert--info usa-alert--slim margin-top-4">
             <div className="usa-alert__body">
               <p className="usa-alert__text">
-                Prototype: program listings and filtering are placeholders. The
-                full program inventory, locator map, and tag-based filtering
-                come later.
+                Prototype: featured resources, filters, program listings, and
+                the map are placeholders. The real program inventory and
+                locator come later.
               </p>
             </div>
           </div>
