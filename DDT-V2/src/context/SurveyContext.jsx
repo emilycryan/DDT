@@ -63,6 +63,14 @@ export function SurveyProvider({ children }) {
     })
   }, [])
 
+  /** Landing-page shortcut straight to the program locator (the
+      unfiltered "just browsing" end screen). */
+  const skipToLocator = useCallback(() => {
+    setAnswers({ role: 'browse' })
+    setHistory([])
+    setPhase('results')
+  }, [])
+
   const restart = useCallback(() => {
     setAnswers({})
     setHistory([])
@@ -78,9 +86,10 @@ export function SurveyProvider({ children }) {
       startSurvey,
       answerQuestion,
       goBack,
+      skipToLocator,
       restart,
     }),
-    [phase, currentQuestionId, answers, startSurvey, answerQuestion, goBack, restart],
+    [phase, currentQuestionId, answers, startSurvey, answerQuestion, goBack, skipToLocator, restart],
   )
 
   return <SurveyContext.Provider value={value}>{children}</SurveyContext.Provider>

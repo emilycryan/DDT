@@ -2,14 +2,14 @@ import { useSurvey } from '../context/SurveyContext.jsx'
 import heroPeople from '../assets/hero-people.webp'
 
 export default function Landing() {
-  const { startSurvey } = useSurvey()
+  const { startSurvey, skipToLocator } = useSurvey()
 
   return (
     <main id="main-content">
       <section className="usa-section landing-hero">
         <div className="grid-container">
           <div className="grid-row">
-            <div className="tablet:grid-col-8 desktop:grid-col-7">
+            <div className="tablet:grid-col-8 desktop:grid-col-7 padding-bottom-8">
               <h1 className="font-heading-2xl text-primary-darker margin-top-0">
                 Welcome! We’re glad you’re here.
               </h1>
@@ -28,6 +28,13 @@ export default function Landing() {
                 onClick={startSurvey}
               >
                 Get started
+              </button>
+              <button
+                type="button"
+                className="usa-button usa-button--big usa-button--outline margin-top-2"
+                onClick={skipToLocator}
+              >
+                Skip to program locator
               </button>
             </div>
           </div>
