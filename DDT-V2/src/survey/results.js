@@ -144,7 +144,11 @@ export function getResults(answers) {
     conditions.length > 0 ? CONDITION_LABELS[conditions[0]] : null
 
   /* --- greeting + intro message (focus is bolded by the page) --- */
-  const greeting = !browsing && rName ? `${rName},` : 'Welcome!'
+  const greeting = browsing
+    ? 'Welcome!'
+    : rName
+      ? `Thanks, ${rName}!`
+      : 'Thank you!'
   const closing =
     '\u2009You don\u2019t have to be perfect or change everything at once \u2014 choose a program that feels manageable, start small, and build confidence one step at a time.'
 
