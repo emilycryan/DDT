@@ -51,3 +51,10 @@ main > section {
   }
 }
 
+
+/* Final screen: people collage bottom-right of the intro block */
+.results-hero__img {
+  display: block;
+  width: min(100%, 24rem);
+  margin-left: auto;
+}

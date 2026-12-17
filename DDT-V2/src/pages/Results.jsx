@@ -5,6 +5,7 @@ import {
   LANGUAGE_FILTER_OPTIONS,
   COVERAGE_FILTER_OPTIONS,
 } from '../survey/results.js'
+import resultsPeople from '../assets/results-people.webp'
 import formatIcon from '@uswds/uswds/img/usa-icons/location_city.svg'
 import languageIcon from '@uswds/uswds/img/usa-icons/language.svg'
 import supportIcon from '@uswds/uswds/img/usa-icons/groups.svg'
@@ -35,16 +36,12 @@ export default function Results() {
                 </p>
               ))}
             </div>
-            <div className="tablet:grid-col-5 margin-top-2 tablet:margin-top-0">
-              <div className="bg-primary-darker padding-3 radius-md height-full">
-                <h2 className="font-heading-md text-white margin-top-0 margin-bottom-1">
-                  Not sure where to start?
-                </h2>
-                <p className="text-base-lighter margin-y-0">
-                  Explore the featured resources below to build your own path
-                  to prevention.
-                </p>
-              </div>
+            <div className="tablet:grid-col-5 margin-top-2 tablet:margin-top-0 display-flex flex-align-end flex-justify-end">
+              <img
+                src={resultsPeople}
+                alt=""
+                className="results-hero__img"
+              />
             </div>
           </div>
         </div>
