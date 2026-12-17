@@ -59,13 +59,23 @@ main > section {
   margin-left: auto;
 }
 
-/* Final screen: map placeholder fills the column beside the program list */
+/* Final screen: program list scrolls in a pane the same height as the map */
 .results-map__img {
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: 20rem;
-  max-height: 44rem;
+  height: 24rem;
   object-fit: cover;
   object-position: center;
+}
+
+@media (min-width: 40em) {
+  .results-list {
+    height: 36rem;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+  }
+
+  .results-map__img {
+    height: 36rem;
+  }
 }

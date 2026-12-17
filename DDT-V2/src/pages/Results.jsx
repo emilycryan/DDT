@@ -134,6 +134,7 @@ export default function Results() {
 
             <div className="grid-row grid-gap-2 margin-top-3">
               <div className="tablet:grid-col-6">
+                <div className="results-list" tabIndex="0" aria-label="Program results">
                 {results.programs.map((program) => (
                   <div
                     key={program.id}
@@ -181,6 +182,7 @@ export default function Results() {
                     </p>
                   </div>
                 ))}
+                </div>
               </div>
               <div className="tablet:grid-col-6">
                 <img
