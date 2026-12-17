@@ -44,8 +44,9 @@ export function SurveyProvider({ children }) {
       const nextId = resolveNext(questionId, newAnswers)
       if (nextId === END) {
         // currentQuestionId stays on the last answered question, so
-        // backToSurvey can return straight to it
-        setResultsOrigin('survey')
+        // backToSurvey can return straight to it. Exiting via Q02
+        // "just browsing" does not count as taking the survey.
+        setResultsOrigin(newAnswers.role === 'browse' ? 'browse' : 'survey')
         setPhase('results')
       } else {
         setHistory((prev) => [...prev, questionId])

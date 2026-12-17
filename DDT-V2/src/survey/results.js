@@ -98,13 +98,14 @@ export function getResults(answers) {
   const ctx = buildCtx(answers)
   const { stream, isCaregiver, rName, pName } = ctx
 
-  // "Just browsing" → generic locator, no tailoring, no filters
+  // No survey answers (landing-page skip, or Q02 "just browsing")
+  // → the program locator with no tailoring and no filters
   if (stream === 'browse') {
     return {
       browsing: true,
-      heading: 'Browse all programs',
+      heading: 'Program locator',
       message:
-        'No problem — here’s the full list of health programs. Explore anything that looks interesting, and come back anytime.',
+        'Explore the health programs below to find one that fits. Answer a few questions anytime to get recommendations matched to you.',
       programs: PROGRAMS,
       filters: [],
     }
