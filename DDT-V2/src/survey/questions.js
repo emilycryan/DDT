@@ -485,7 +485,12 @@ export const QUESTIONS = {
     options: ({ isCaregiver }) => [
       { value: 'group', label: 'Group sessions with other participants.' },
       { value: 'one_on_one', label: 'One-on-one sessions with a coach or health professional.' },
-      { value: 'solo', label: 'Activities I can complete on my own, without attending sessions.' },
+      {
+        value: 'solo',
+        label: isCaregiver
+          ? 'Activities they can complete on their own, without attending sessions.'
+          : 'Activities I can complete on my own, without attending sessions.',
+      },
       {
         value: 'not_sure',
         label: isCaregiver ? 'They are not sure yet.' : 'I’m not sure yet.',
