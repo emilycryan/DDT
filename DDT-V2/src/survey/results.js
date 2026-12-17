@@ -143,35 +143,26 @@ export function getResults(answers) {
   const focusLabel =
     conditions.length > 0 ? CONDITION_LABELS[conditions[0]] : null
 
-  /* --- greeting + intro message (focus is bolded by the page) --- */
+  /* --- greeting + personalized message (per content formula):
+     restate concerns + motivation, restate readiness (encourage high,
+     reassure low), acknowledge barriers, point to the resources and
+     programs below. Ready-now users skip Q08-Q12, so motivation and
+     barrier sentences drop out gracefully. --- */
   const greeting = browsing
     ? 'Welcome!'
     : rName
       ? `Thanks, ${rName}!`
       : 'Thank you!'
-  const closing =
-    '\u2009You don\u2019t have to be perfect or change everything at once \u2014 choose a program that feels manageable, start small, and build confidence one step at a time.'
 
-  let messagePre = ''
-  let focus = null
-  let messagePost = ''
+  let paragraphs
   if (browsing) {
-    messagePre = `Taking the first step to explore health programs is already a strong move toward protecting your health.${closing}`
-  } else if (isCaregiver) {
-    const who = pName || 'the person you care for'
-    if (focusLabel) {
-      messagePre = 'Taking the first step to explore a '
-      focus = focusLabel
-      messagePost = ` program for ${who} is already a strong move toward protecting their health.${closing}`
-    } else {
-      messagePre = `Taking the first step to explore health programs for ${who} is already a strong move toward protecting their health.${closing}`
-    }
-  } else if (focusLabel) {
-    messagePre = 'Taking the first step to explore a '
-    focus = focusLabel
-    messagePost = ` program is already a strong move toward protecting your health.${closing}`
+    paragraphs = [
+      {
+        pre: 'Taking the first step to explore health programs is already a strong move toward protecting your health. You don\u2019t have to be perfect or change everything at once \u2014 choose a program that feels manageable, start small, and build confidence one step at a time.',
+      },
+    ]
   } else {
-    messagePre = `Taking the first step to explore health programs is already a strong move toward protecting your health.${closing}`
+    paragraphs = buildSurveyParagraphs(answers, ctx, conditions, focusLabel)
   }
 
   /* --- "Find a Program Near You" matched line --- */
@@ -216,11 +207,157 @@ export function getResults(answers) {
   return {
     browsing,
     greeting,
-    messagePre,
-    focus,
-    messagePost,
+    paragraphs,
     matchedLine,
     prefill,
     programs,
   }
+}
+
+/* ---------- personalized message helpers ---------- */
+
+function joinList(items) {
+  if (items.length <= 1) return items[0] || ''
+  if (items.length === 2) return `${items[0]} and ${items[1]}`
+  return `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`
+}
+
+const MOTIVATION_PHRASES = {
+  self: {
+    provider: 'a recommendation from your health care provider',
+    diagnosis: 'a recent diagnosis or test result',
+    changes: 'noticing changes in how you feel',
+    feel_better: 'wanting to feel better and have more energy',
+    activities: 'wanting to keep doing the activities you enjoy',
+    lower_risk: 'wanting to lower your chances of future health problems',
+    be_there: 'wanting to be there for the people who matter to you',
+    someone_close: 'seeing someone close to you experience a health problem',
+    encouraged: 'encouragement from a friend or family member',
+    support_changes: 'wanting support with changes you\u2019ve been trying to make',
+  },
+  caregiver: {
+    provider: 'a recommendation from their health care provider',
+    diagnosis: 'a recent diagnosis or test result',
+    changes: 'noticing changes in how they feel',
+    feel_better: 'wanting to feel better and have more energy',
+    activities: 'wanting to keep doing the activities they enjoy',
+    lower_risk: 'wanting to lower their chances of future health problems',
+    be_there: 'wanting to be there for the people who matter to them',
+    someone_close: 'seeing someone close to them experience a health problem',
+    encouraged: 'encouragement from a friend or family member',
+    support_changes: 'wanting support with changes they\u2019ve been trying to make',
+  },
+}
+
+const READINESS_SENTENCES = {
+  self: {
+    ready_now:
+      'You\u2019re ready to start now \u2014 that\u2019s a great place to be, and we\u2019re here to help you take that step.',
+    few_months:
+      'You\u2019d like to start in the next few months \u2014 that\u2019s great momentum, and this is a good time to find the right fit.',
+    interested_unsure:
+      'You\u2019re interested but not sure when you\u2019d like to start \u2014 that\u2019s completely okay. You can enroll in a program whenever the time feels right.',
+    exploring:
+      'You\u2019re exploring your options, and that\u2019s a great first step. There\u2019s no deadline \u2014 you can enroll whenever the time feels right.',
+    not_interested:
+      'You\u2019re not interested in starting a program right now, and that\u2019s okay \u2014 these options will be here whenever the time feels right.',
+  },
+  caregiver: {
+    ready_now:
+      'They\u2019re ready to start now \u2014 that\u2019s a great place to be, and we\u2019re here to help with that step.',
+    few_months:
+      'They\u2019d like to start in the next few months \u2014 that\u2019s great momentum, and this is a good time to find the right fit.',
+    interested_unsure:
+      'They\u2019re interested but not sure when to start \u2014 that\u2019s completely okay. They can enroll in a program whenever the time feels right.',
+    exploring:
+      'They\u2019re exploring their options, and that\u2019s a great first step. There\u2019s no deadline \u2014 they can enroll whenever the time feels right.',
+    not_interested:
+      'They\u2019re not interested in starting a program right now, and that\u2019s okay \u2014 these options will be here whenever the time feels right.',
+    not_sure:
+      'It\u2019s okay not to be sure how they feel about starting \u2014 the options below will be here whenever they\u2019re ready.',
+  },
+}
+
+const BARRIER_PHRASES = {
+  fees: 'program costs',
+  expenses: 'other expenses',
+  time: 'finding time',
+  transportation: 'transportation',
+  caregiving: 'caregiving responsibilities',
+  work: 'work responsibilities',
+  symptoms: 'health symptoms',
+  energy: 'limited energy',
+  stress: 'stress',
+  life: 'a busy life',
+  online_tools: 'using online tools',
+  expectations: 'not knowing what to expect',
+  usefulness: 'uncertainty about whether a program would help',
+  independent: 'preferring to work on goals independently',
+  groups: 'not enjoying group activities',
+  lack_support: 'limited support from others',
+}
+
+function buildSurveyParagraphs(answers, ctx, conditions, focusLabel) {
+  const { isCaregiver, pName } = ctx
+  const voice = isCaregiver ? 'caregiver' : 'self'
+  const who = pName || 'the person you care for'
+
+  /* P1 — restate concerns + motivation */
+  const conditionText =
+    conditions.length > 0
+      ? joinList(conditions.map((c) => CONDITION_LABELS[c]))
+      : null
+  const p1 = {}
+  if (conditionText) {
+    p1.pre = 'Taking this step to find support with '
+    p1.focus = conditionText
+    p1.post = isCaregiver
+      ? ` for ${who} is already a strong move toward protecting their health.`
+      : ' is already a strong move toward protecting your health.'
+  } else {
+    p1.pre = isCaregiver
+      ? `Taking this step to explore health options for ${who} is already a strong move toward protecting their health.`
+      : 'Taking this step to explore your health options is already a strong move toward protecting your health.'
+    p1.post = ''
+  }
+  const motivationPhrases = (answers.motivation || [])
+    .map((value) =>
+      value === 'other' && answers.motivation_other
+        ? answers.motivation_other
+        : MOTIVATION_PHRASES[voice][value],
+    )
+    .filter(Boolean)
+    .slice(0, 2)
+  if (motivationPhrases.length > 0) {
+    p1.post += isCaregiver
+      ? ` It sounds like ${joinList(motivationPhrases)} prompted this search.`
+      : ` It sounds like ${joinList(motivationPhrases)} brought you here today.`
+  }
+
+  /* P2 — readiness (encourage or reassure) + barriers */
+  const sentences = []
+  const readiness = READINESS_SENTENCES[voice][answers.readiness]
+  if (readiness) sentences.push(readiness)
+  const barrierPhrases = (answers.barriers || [])
+    .map((value) => BARRIER_PHRASES[value])
+    .filter(Boolean)
+    .slice(0, 3)
+  if (barrierPhrases.length > 0) {
+    sentences.push(
+      isCaregiver
+        ? `Things like ${joinList(barrierPhrases)} can make taking part harder \u2014 keep them in mind as you compare programs, since many offer flexible options.`
+        : `Things like ${joinList(barrierPhrases)} can make taking part harder \u2014 keep them in mind as you compare programs, since many offer flexible options.`,
+    )
+  }
+  const p2 = sentences.length > 0 ? { pre: sentences.join(' ') } : null
+
+  /* P3 — point to the resources and programs below */
+  const learnAbout = focusLabel ? ` about ${focusLabel}` : ''
+  const p3 = {
+    pre: isCaregiver
+      ? `The resources below can help you learn more${learnAbout} and support ${who} in feeling ready to enroll. The programs listed address their health goals \u2014 contact a program directly for specific information about enrollment and eligibility.`
+      : `The resources below can help you learn more${learnAbout} and feel ready to enroll. The programs listed address your health goals \u2014 contact a program directly for specific information about enrollment and eligibility.`,
+  }
+
+  return [p1, p2, p3].filter(Boolean)
 }

@@ -20,11 +20,16 @@ export default function Results() {
               <h1 className="font-heading-2xl text-primary-darker margin-top-0">
                 {results.greeting}
               </h1>
-              <p className="font-body-lg line-height-body-5">
-                {results.messagePre}
-                {results.focus && <strong>{results.focus}</strong>}
-                {results.messagePost}
-              </p>
+              {results.paragraphs.map((para, index) => (
+                <p
+                  key={index}
+                  className={`${index === 0 ? 'font-body-lg' : 'font-body-md'} line-height-body-5`}
+                >
+                  {para.pre}
+                  {para.focus && <strong>{para.focus}</strong>}
+                  {para.post}
+                </p>
+              ))}
             </div>
             <div className="tablet:grid-col-5 margin-top-2 tablet:margin-top-0">
               <div className="bg-primary-darker padding-3 radius-md height-full">
