@@ -6,6 +6,7 @@ import {
   COVERAGE_FILTER_OPTIONS,
 } from '../survey/results.js'
 import resultsPeople from '../assets/results-people.webp'
+import locatorMap from '../assets/locator-map.jpg'
 import formatIcon from '@uswds/uswds/img/usa-icons/location_city.svg'
 import languageIcon from '@uswds/uswds/img/usa-icons/language.svg'
 import supportIcon from '@uswds/uswds/img/usa-icons/groups.svg'
@@ -182,12 +183,11 @@ export default function Results() {
                 ))}
               </div>
               <div className="tablet:grid-col-6">
-                <div
-                  className="bg-base-lightest border-1px border-base-lighter display-flex flex-align-center flex-justify-center height-full"
-                  style={{ minHeight: '20rem' }}
-                >
-                  <p className="text-base">Program map (placeholder)</p>
-                </div>
+                <img
+                  src={locatorMap}
+                  alt="Map showing nearby program locations (placeholder)"
+                  className="results-map__img border-1px border-base-lighter"
+                />
               </div>
             </div>
           </div>
