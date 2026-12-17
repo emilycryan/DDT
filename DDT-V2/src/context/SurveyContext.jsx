@@ -23,6 +23,8 @@ export function SurveyProvider({ children }) {
   const [answers, setAnswers] = useState({})
   // history of visited question ids, so Back works across branches
   const [history, setHistory] = useState([])
+  // how the results screen was reached: 'survey' | 'skip' | null
+  const [resultsOrigin, setResultsOrigin] = useState(null)
 
   const startSurvey = useCallback(() => {
     setAnswers({})
@@ -41,6 +43,9 @@ export function SurveyProvider({ children }) {
       setAnswers(newAnswers)
       const nextId = resolveNext(questionId, newAnswers)
       if (nextId === END) {
+        // currentQuestionId stays on the last answered question, so
+        // backToSurvey can return straight to it
+        setResultsOrigin('survey')
         setPhase('results')
       } else {
         setHistory((prev) => [...prev, questionId])
@@ -68,14 +73,22 @@ export function SurveyProvider({ children }) {
   const skipToLocator = useCallback(() => {
     setAnswers({ role: 'browse' })
     setHistory([])
+    setResultsOrigin('skip')
     setPhase('results')
   }, [])
 
   const restart = useCallback(() => {
     setAnswers({})
     setHistory([])
+    setResultsOrigin(null)
     setCurrentQuestionId(FIRST_QUESTION_ID)
     setPhase('landing')
+  }, [])
+
+  /** Return from the results screen to the last survey question. */
+  const backToSurvey = useCallback(() => {
+    setResultsOrigin(null)
+    setPhase('survey')
   }, [])
 
   const value = useMemo(
@@ -87,9 +100,11 @@ export function SurveyProvider({ children }) {
       answerQuestion,
       goBack,
       skipToLocator,
+      backToSurvey,
+      resultsOrigin,
       restart,
     }),
-    [phase, currentQuestionId, answers, startSurvey, answerQuestion, goBack, skipToLocator, restart],
+    [phase, currentQuestionId, answers, startSurvey, answerQuestion, goBack, skipToLocator, backToSurvey, resultsOrigin, restart],
   )
 
   return <SurveyContext.Provider value={value}>{children}</SurveyContext.Provider>

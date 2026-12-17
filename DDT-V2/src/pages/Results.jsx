@@ -2,7 +2,7 @@ import { useSurvey } from '../context/SurveyContext.jsx'
 import { getResults } from '../survey/results.js'
 
 export default function Results() {
-  const { answers, restart } = useSurvey()
+  const { answers, restart, resultsOrigin, backToSurvey } = useSurvey()
   const results = getResults(answers)
 
   return (
@@ -93,6 +93,16 @@ export default function Results() {
           >
             Start over
           </button>
+
+          {resultsOrigin === 'survey' && (
+            <button
+              type="button"
+              className="usa-button usa-button--unstyled display-block margin-top-4"
+              onClick={backToSurvey}
+            >
+              &larr; Back
+            </button>
+          )}
         </div>
       </section>
     </main>
