@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import { useSurvey } from '../context/SurveyContext.jsx'
 import {
   getResults,
@@ -11,10 +12,29 @@ import formatIcon from '@uswds/uswds/img/usa-icons/location_city.svg'
 import languageIcon from '@uswds/uswds/img/usa-icons/language.svg'
 import supportIcon from '@uswds/uswds/img/usa-icons/groups.svg'
 import coverageIcon from '@uswds/uswds/img/usa-icons/medical_services.svg'
+import ProgramDetails, {
+  DETAILS_PANEL_ID,
+  directionsUrl,
+} from '../components/ProgramDetails.jsx'
 
 export default function Results() {
   const { answers, restart, resultsOrigin, backToSurvey } = useSurvey()
   const results = getResults(answers)
+  const [selectedId, setSelectedId] = useState(null)
+  const detailButtons = useRef({})
+  const selectedProgram = results.programs.find((p) => p.id === selectedId)
+
+  const toggleDetails = (id) => {
+    if (selectedId === id) closeDetails()
+    else setSelectedId(id)
+  }
+
+  // Return focus to the "View details" button that opened the panel.
+  const closeDetails = () => {
+    const opener = detailButtons.current[selectedId]
+    setSelectedId(null)
+    opener?.focus()
+  }
 
   return (
     <main id="main-content">
@@ -135,10 +155,14 @@ export default function Results() {
             <div className="grid-row grid-gap-2 margin-top-3">
               <div className="tablet:grid-col-6">
                 <div className="results-list" tabIndex="0" aria-label="Program results">
-                {results.programs.map((program) => (
+                {results.programs.map((program) => {
+                  const isSelected = program.id === selectedId
+                  return (
                   <div
                     key={program.id}
-                    className="border-1px border-base-lighter padding-2 margin-bottom-2"
+                    className={`padding-2 margin-bottom-2 ${
+                      isSelected ? 'border-2px border-primary' : 'border-1px border-base-lighter'
+                    }`}
                   >
                     <h3 className="font-heading-xs margin-y-0">{program.name}</h3>
                     <p className="font-body-3xs text-base margin-y-05">
@@ -169,27 +193,44 @@ export default function Results() {
                       <button
                         type="button"
                         className="usa-button usa-button--unstyled font-body-2xs"
+                        aria-expanded={isSelected}
+                        aria-controls={isSelected ? DETAILS_PANEL_ID : undefined}
+                        ref={(el) => {
+                          detailButtons.current[program.id] = el
+                        }}
+                        onClick={() => toggleDetails(program.id)}
                       >
-                        View details
+                        {isSelected ? 'Hide details' : 'View details'}
+                        <span className="usa-sr-only"> for {program.name}</span>
                       </button>
                       <span className="text-base margin-x-1">·</span>
-                      <button
-                        type="button"
-                        className="usa-button usa-button--unstyled font-body-2xs"
+                      <a
+                        className="usa-link usa-link--external"
+                        href={directionsUrl(program.address)}
+                        target="_blank"
+                        rel="noreferrer"
                       >
                         Directions
-                      </button>
+                        <span className="usa-sr-only">
+                          {' '}to {program.name} (opens in a new tab)
+                        </span>
+                      </a>
                     </p>
                   </div>
-                ))}
+                  )
+                })}
                 </div>
               </div>
               <div className="tablet:grid-col-6">
-                <img
-                  src={locatorMap}
-                  alt="Map showing nearby program locations (placeholder)"
-                  className="results-map__img border-1px border-base-lighter"
-                />
+                {selectedProgram ? (
+                  <ProgramDetails program={selectedProgram} onClose={closeDetails} />
+                ) : (
+                  <img
+                    src={locatorMap}
+                    alt="Map showing nearby program locations (placeholder)"
+                    className="results-map__img border-1px border-base-lighter"
+                  />
+                )}
               </div>
             </div>
           </div>
