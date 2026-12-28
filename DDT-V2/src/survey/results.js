@@ -17,6 +17,10 @@ export const PROGRAMS = [
     languages: 'English, Spanish',
     support: 'Companion welcome',
     coverage: 'Medicare · Medicaid · Private insurance',
+    phone: '(785) 555-0142',
+    about:
+      'A year-long lifestyle change program that helps people with prediabetes eat healthier, add physical activity, and manage stress.',
+    organization: { name: 'Topeka Community Health Partners', phone: '(785) 555-0100' },
   },
   {
     id: 'dsmes',
@@ -28,6 +32,10 @@ export const PROGRAMS = [
     languages: 'English',
     support: 'Individual only',
     coverage: 'Medicare · Private insurance',
+    phone: '(307) 555-0187',
+    about:
+      'Live sessions with a diabetes educator covering blood sugar monitoring, healthy eating, medications, and day-to-day self-care.',
+    organization: { name: 'Wyoming Diabetes Education Network', phone: '(307) 555-0160' },
   },
   {
     id: 'cardiac_rehab',
@@ -39,6 +47,10 @@ export const PROGRAMS = [
     languages: 'English, Spanish',
     support: 'Companion welcome',
     coverage: 'Medicare · Medicaid',
+    phone: '(757) 555-0123',
+    about:
+      'A medically supervised program to help you recover after a heart attack, heart surgery, or other heart condition.',
+    organization: { name: 'Harbor View Heart Center', phone: '(757) 555-0110' },
   },
   {
     id: 'hha_bpsm',
@@ -50,6 +62,10 @@ export const PROGRAMS = [
     languages: 'English, Spanish, Vietnamese',
     support: 'Companion welcome',
     coverage: 'Free',
+    phone: '(404) 555-0175',
+    about:
+      'Trained ambassadors teach you to check your blood pressure at home, track readings, and share them with your care team.',
+    organization: { name: 'Decatur Community Wellness Coalition', phone: '(404) 555-0150' },
   },
   {
     id: 'fhwp',
@@ -61,6 +77,10 @@ export const PROGRAMS = [
     languages: 'English, Spanish',
     support: 'Family program — companion required for minors',
     coverage: 'Medicaid · Free',
+    phone: '(614) 555-0139',
+    about:
+      'Family-centered sessions that help children and caregivers build healthy eating and activity habits together.',
+    organization: { name: 'Columbus Family Health Collaborative', phone: '(614) 555-0120' },
   },
   {
     id: 'set',
@@ -72,6 +92,10 @@ export const PROGRAMS = [
     languages: 'English',
     support: 'Individual only',
     coverage: 'Medicare · Private insurance',
+    phone: '(480) 555-0164',
+    about:
+      'Supervised walking and exercise sessions that improve circulation and reduce leg pain from peripheral artery disease.',
+    organization: { name: 'Mesa Vascular & Rehab Clinic', phone: '(480) 555-0140' },
   },
   {
     id: 'arthritis',
@@ -83,6 +107,10 @@ export const PROGRAMS = [
     languages: 'English, Spanish',
     support: 'Companion welcome',
     coverage: 'Free · Self-pay',
+    phone: '(919) 555-0158',
+    about:
+      'Evidence-based classes that help people with arthritis move more, manage pain, and stay active safely.',
+    organization: { name: 'Triangle Arthritis Wellness Alliance', phone: '(919) 555-0130' },
   },
 ]
 

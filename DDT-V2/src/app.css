@@ -85,3 +85,40 @@ main > section {
     height: 36rem;
   }
 }
+
+/* Program details panel: replaces the map when "View details" is open */
+.program-details__close {
+  font-size: 2rem;
+  line-height: 1;
+  margin-left: 1rem;
+  text-decoration: none;
+}
+
+.program-details__tag {
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  margin: 0 0.5rem 0.5rem 0;
+  font-size: 0.875rem;
+}
+
+.program-details__org {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 0.75rem;
+}
+
+.program-details__org dt {
+  font-weight: 700;
+}
+
+.program-details__org dd {
+  margin: 0;
+}
+
+@media (min-width: 40em) {
+  .program-details {
+    height: 36rem;
+    overflow-y: auto;
+  }
+}
